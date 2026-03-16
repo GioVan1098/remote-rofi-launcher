@@ -1,0 +1,39 @@
+# ── Scripts con token GitHub (mai nel repo) ───────────────────────────────────
+githubpush/
+
+# ── rofi-bridge ───────────────────────────────────────────────────────────────
+rofi-bridge/__pycache__/
+rofi-bridge/*.pyc
+rofi-bridge/config.toml        # token reale — usa config.toml.example come template
+
+# ── rofi-app (Flutter) ────────────────────────────────────────────────────────
+rofi-app/.dart_tool/
+rofi-app/.flutter-plugins
+rofi-app/.flutter-plugins-dependencies
+rofi-app/.pub-cache/
+rofi-app/.pub/
+rofi-app/build/
+rofi-app/android/local.properties   # path SDK specifico del sistema
+rofi-app/android/.gradle/
+rofi-app/android/app/debug/
+rofi-app/android/app/profile/
+rofi-app/android/app/release/
+rofi-app/ios/.symlinks/
+rofi-app/ios/Flutter/App.framework
+rofi-app/ios/Flutter/Flutter.framework
+rofi-app/ios/Flutter/Generated.xcconfig
+rofi-app/ios/Flutter/.last_build_id
+rofi-app/**/*.iml
+rofi-app/**/*.class
+
+# ── APK / build output (vanno in GitHub Releases, non nel repo) ───────────────
+*.apk
+*.aab
+*.ipa
+
+# ── Editor / OS ───────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
