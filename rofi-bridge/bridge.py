@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""
-rofi-bridge — LAN HTTP daemon for Remote Rofi Launcher.
-
-Endpoints (all require Bearer token):
-  GET  /config  → returns ~/.config/rofi-menu/config.json
-  POST /run     → body: {"path": ["Menu", "Item"]} → executes matched command
-"""
 
 import json
 import os
@@ -32,18 +25,12 @@ def load_config():
 
 
 def get_lan_ip():
-    """Returns the LAN IP (no data is actually sent to 8.8.8.8)."""
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         s.connect(("8.8.8.8", 80))
         return s.getsockname()[0]
 
 
 def find_command(tree, path):
-    """
-    Traverses the config JSON tree following path (list of label strings).
-    Input:  tree — parsed config.json dict; path — list of label keys.
-    Output: (cmd, cwd, env) on success; None if path is invalid or not a command.
-    """
     node = tree
     for key in path:
         if not isinstance(node, dict) or key not in node:

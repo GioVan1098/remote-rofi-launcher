@@ -42,8 +42,6 @@ class PcService {
     return Uri.parse('http://$ip:$port$endpoint');
   }
 
-  /// Fetches config.json from the PC and returns the parsed menu tree.
-  /// Returns null on error or if PC is unreachable.
   static Future<Map<String, MenuNode>?> fetchConfig() async {
     final uri = await _uri('/config');
     if (uri == null) return null;
@@ -59,8 +57,6 @@ class PcService {
     }
   }
 
-  /// Sends a run request for the given menu path.
-  /// Returns true if the PC accepted and executed the command.
   static Future<bool> run(List<String> path) async {
     final uri = await _uri('/run');
     if (uri == null) return false;

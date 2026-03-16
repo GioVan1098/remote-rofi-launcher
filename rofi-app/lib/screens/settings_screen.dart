@@ -36,7 +36,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     if (token.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Il token non può essere vuoto.')),
+        const SnackBar(content: Text('Token cannot be empty.')),
       );
       return;
     }
@@ -45,7 +45,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Salvato.'), duration: Duration(seconds: 2)),
+        const SnackBar(content: Text('Saved.'), duration: Duration(seconds: 2)),
       );
       Navigator.pop(context);
     }
@@ -54,7 +54,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Impostazioni')),
+      appBar: AppBar(title: const Text('Settings')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -66,8 +66,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: 4),
             const Text(
-              'Deve corrispondere al token in config.toml sul PC.\n'
-              'Trovi il token eseguendo: cat ~/.config/rofi-bridge/config.toml',
+              'Must match the token in config.toml on the PC.\n'
+              'Find it with: cat ~/.config/rofi-bridge/config.toml',
               style: TextStyle(color: Colors.grey, fontSize: 12),
             ),
             const SizedBox(height: 8),
@@ -87,13 +87,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
             const SizedBox(height: 24),
             const Text(
-              'IP manuale (opzionale)',
+              'Manual IP (optional)',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
             const Text(
-              'Lascia vuoto: l\'app cerca il PC automaticamente via mDNS.\n'
-              'Compila solo se mDNS non funziona sulla tua rete.',
+              'Leave empty to auto-discover via mDNS.\n'
+              'Fill in only if mDNS does not work on your network.',
               style: TextStyle(color: Colors.grey, fontSize: 12),
             ),
             const SizedBox(height: 8),
@@ -112,7 +112,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               controller: _portCtrl,
               keyboardType: TextInputType.number,
               decoration: const InputDecoration(
-                labelText: 'Porta',
+                labelText: 'Port',
                 border: OutlineInputBorder(),
                 prefixIcon: Icon(Icons.lan),
               ),
@@ -122,7 +122,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             FilledButton.icon(
               onPressed: _save,
               icon: const Icon(Icons.save),
-              label: const Text('Salva'),
+              label: const Text('Save'),
               style: FilledButton.styleFrom(
                 minimumSize: const Size.fromHeight(48),
               ),

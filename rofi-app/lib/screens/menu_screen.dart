@@ -14,15 +14,15 @@ class MenuScreen extends StatelessWidget {
         context: ctx,
         builder: (_) => AlertDialog(
           title: Text(node.label),
-          content: const Text('Eseguire questa azione?'),
+          content: const Text('Run this action?'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Annulla'),
+              child: const Text('Cancel'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Esegui'),
+              child: const Text('Run'),
             ),
           ],
         ),
@@ -35,7 +35,7 @@ class MenuScreen extends StatelessWidget {
     if (ctx.mounted) {
       ScaffoldMessenger.of(ctx).showSnackBar(
         SnackBar(
-          content: Text(ok ? '✓  ${node.label}' : '✗  Errore — PC non raggiungibile?'),
+          content: Text(ok ? '✓  ${node.label}' : '✗  Error — PC unreachable?'),
           duration: const Duration(seconds: 2),
           backgroundColor: ok ? Colors.green[800] : Colors.red[800],
         ),

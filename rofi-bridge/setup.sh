@@ -21,7 +21,7 @@ TOKEN=$(openssl rand -base64 32)
 
 if [ -f "$BRIDGE_DIR/config.toml" ]; then
     echo "    config.toml already exists — NOT overwriting."
-    echo "    Your existing token is preserved."
+    echo "    Existing token preserved."
 else
     cat > "$BRIDGE_DIR/config.toml" << EOF
 token = "$TOKEN"
@@ -57,14 +57,14 @@ echo "============================================"
 echo " SETUP COMPLETE"
 echo "============================================"
 echo ""
-echo " Token (inseriscilo nell'app Android):"
+echo " Token (paste into the Android app):"
 echo ""
 cat "$BRIDGE_DIR/config.toml" | grep token | awk -F'"' '{print "  " $2}'
 echo ""
-echo " Stato servizio:"
+echo " Service status:"
 systemctl --user status rofi-bridge --no-pager -l
 echo ""
-echo " Comandi utili:"
+echo " Useful commands:"
 echo "   systemctl --user status rofi-bridge"
 echo "   systemctl --user restart rofi-bridge"
 echo "   journalctl --user -u rofi-bridge -f"

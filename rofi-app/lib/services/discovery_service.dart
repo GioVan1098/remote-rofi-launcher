@@ -11,11 +11,6 @@ class DiscoveryResult {
 class DiscoveryService {
   static const _serviceType = '_rofi-bridge._tcp';
 
-  /// Searches for rofi-bridge on the LAN using Android NsdManager (reliable on Samsung/One UI).
-  /// Returns the first result found within [timeout], or null if not found.
-  ///
-  /// nsd 4.x: autoResolve=true (default) + ipLookupType=v4 fills addresses
-  /// automatically — no manual resolve() call needed.
   static Future<DiscoveryResult?> discover({
     Duration timeout = const Duration(seconds: 8),
   }) async {

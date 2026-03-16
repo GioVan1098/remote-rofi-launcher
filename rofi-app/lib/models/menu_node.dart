@@ -1,7 +1,7 @@
 class MenuNode {
   final String label;
   final String? cmd;
-  final List<String> path; // full path from root, used by /run
+  final List<String> path;
   final String? prompt;
   final bool confirm;
   final Map<String, MenuNode> children;
@@ -17,8 +17,6 @@ class MenuNode {
 
   bool get isSubmenu => cmd == null && children.isNotEmpty;
 
-  /// Recursively parses a config.json map into MenuNodes.
-  /// basePath is the list of ancestor labels used to build the path field.
   static Map<String, MenuNode> parseMap(
     Map<String, dynamic> json, {
     List<String> basePath = const [],
@@ -27,9 +25,9 @@ class MenuNode {
 
     for (final entry in json.entries) {
       final key = entry.key;
-      if (key.startsWith('::')) continue; // metadata key, skip
+      if (key.startsWith('::')) continue;
 
-      final val     = entry.value;
+      final val      = entry.value;
       final nodePath = [...basePath, key];
 
       if (val is String) {

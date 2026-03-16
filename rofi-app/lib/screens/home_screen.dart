@@ -26,7 +26,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _start() async {
     setState(() { _loading = true; _error = false; _status = ''; });
 
-    // First run: no token → go to settings
     final settings = await PcService.loadSettings();
     if (settings['token'] == null || settings['token']!.isEmpty) {
       if (!mounted) return;
@@ -38,44 +37,40 @@ class _HomeScreenState extends State<HomeScreen> {
       return;
     }
 
-    // mDNS discovery
-    setState(() => _status = 'Cerco il PC sulla LAN...');
+    setState(() => _status = 'Searching for PC on LAN...');
     final found = await DiscoveryService.discover();
 
     if (found != null) {
-      // Save the discovered IP (token stays the same)
       await PcService.saveSettings(
         ip:    found.ip,
         port:  found.port,
         token: settings['token']!,
       );
-      setState(() => _status = 'PC trovato (${found.ip})\nCarico il menu...');
+      setState(() => _status = 'PC found (${found.ip})\nLoading menu...');
     } else {
-      // Fall back to manually saved IP
       if (settings['ip'] == null || settings['ip']!.isEmpty) {
         setState(() {
           _loading = false;
           _error   = true;
-          _status  = 'PC non trovato sulla rete.\n\n'
-              'Assicurati che:\n'
-              '• Il PC sia acceso e connesso allo stesso WiFi\n'
-              '• Il daemon rofi-bridge sia in esecuzione\n'
+          _status  = 'PC not found on the network.\n\n'
+              'Make sure:\n'
+              '• The PC is on and connected to the same Wi-Fi\n'
+              '• The rofi-bridge daemon is running\n'
               '  (systemctl --user status rofi-bridge)\n\n'
-              'Oppure inserisci l\'IP manualmente in Impostazioni.';
+              'Or enter the IP manually in Settings.';
         });
         return;
       }
-      setState(() => _status = 'mDNS non risponde, uso IP salvato...');
+      setState(() => _status = 'mDNS not found, using saved IP...');
     }
 
-    // Fetch menu
     final nodes = await PcService.fetchConfig();
     if (nodes == null) {
       setState(() {
         _loading = false;
         _error   = true;
-        _status  = 'Impossibile raggiungere il PC.\n\n'
-            'Controlla che il token sia corretto e il\ndaemon sia in esecuzione.';
+        _status  = 'Could not reach the PC.\n\n'
+            'Check that the token is correct and the\ndaemon is running.';
       });
       return;
     }
@@ -132,7 +127,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ElevatedButton.icon(
                   onPressed: _start,
                   icon: const Icon(Icons.refresh),
-                  label: const Text('Riprova'),
+                  label: const Text('Retry'),
                 ),
                 const SizedBox(height: 8),
                 TextButton.icon(
@@ -144,7 +139,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     _start();
                   },
                   icon: const Icon(Icons.settings),
-                  label: const Text('Impostazioni'),
+                  label: const Text('Settings'),
                 ),
               ],
             ],
